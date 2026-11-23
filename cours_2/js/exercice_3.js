@@ -48,7 +48,21 @@ else if (mouseY < ellipsePosY) {
    ellipsePosY = ellipsePosY + vitesse;
 }
 
+function mousePressed () {
+    console.log("CLIK !");
+}
 
+if (mouseIsPressed) {
+    ellipsePosX = lerp(ellipsePosX, mouseX, 0.2);
+    ellipsePosY = lerp(ellipsePosY, mouseY, 0.2);
+
+    push(); //au début de la commande push() on sauvegarde l’état du dessin
+    fill (255,0,0)
+    rect(0,0,width,height);
+    pop(); //à la fin de la commande pop() on revient à l’état du dessin sauvegardé
+
+}
+noStroke();
 
 //ellipsePosX = ellipsePosX +1;
 //ellipsePosY = ellipsePosY +1;
