@@ -17,6 +17,7 @@ let frequency;
 function setup() {
 
 createCanvas(640,640);
+
 // démarrer le synth - coller ceci dans setup 
 // SETUP SYNTH 
 enveloppe = new p5.Envelope();
@@ -36,6 +37,8 @@ osc.start();
 ellipsePosX = width/2;
 ellipsePosY = height/2;
 
+demarrerMain();
+
 
 // fuctions invidividuelles MOUVEMENT
 // Dessiner en boucle.
@@ -44,11 +47,11 @@ ellipsePosY = height/2;
 function draw() {
 background(255, 255, 0);
 
+dessinerMain();
 
 
 
-
-distanceMouseEllipse = dist(mouseX,mouseY,ellipsePosX,ellipsePosY);
+distanceMouseEllipse = dist(doigtX,doigtY,ellipsePosX,ellipsePosY);
 //console.log(distanceMouseEllipse);
 
 
@@ -60,26 +63,26 @@ vitesse = map(distanceMouseEllipse,0,width,5,0.001);
 //ellipsePosX = constrain(ellipsePosX,100, width -100);
 //ellipsePosY = constrain(ellipsePosY,100, height -100);
 
-if (mouseX > ellipsePosX) {
+if (doigtX > ellipsePosX) {
 ellipsePosX = ellipsePosX - vitesse;
 }
-else if (mouseX < ellipsePosX) {
+else if (doigtX < ellipsePosX) {
     ellipsePosX = ellipsePosX + vitesse;
 }
 //test
 
-if (mouseY > ellipsePosY) {
+if (doigtY > ellipsePosY) {
 ellipsePosY = ellipsePosY - vitesse;
 }
-else if (mouseY < ellipsePosY) {
+else if (doigtY < ellipsePosY) {
    ellipsePosY = ellipsePosY + vitesse;
 }
 
 
 
-if (mouseIsPressed) {
-    ellipsePosX = lerp(ellipsePosX, mouseX, 0.2);
-    ellipsePosY = lerp(ellipsePosY, mouseY, 0.2);
+if (pince) {
+    ellipsePosX = lerp(ellipsePosX, doigtX, 0.2);
+    ellipsePosY = lerp(ellipsePosY, doigtY, 0.2);
 
     push(); //au début de la commande push() on sauvegarde l’état du dessin
     fill (255,0,0)
@@ -88,20 +91,28 @@ if (mouseIsPressed) {
 }
 
 noStroke();
-
+dessinerMain();
 //ellipsePosX = ellipsePosX +1;
 //ellipsePosY = ellipsePosY +1;
 ellipse(ellipsePosX,ellipsePosY,200);
 
+
 }
 function mousePressed () {
      //console.log("CLIK !");
-     frequency = map(distanceMouseEllipse, 0, width, 820, 60);
+
+ }
+ function mouseReleased (){
+
+ }
+
+ function doigtPressed() {
+    frequency = map(distanceMouseEllipse, 0, width, 820, 60);
      osc.freq(frequency);
      enveloppe.play();
      userStartAudio();
  }
- function mouseReleased (){
+ function doigtReleased() {
     osc.freq(200);
     enveloppe.play();
     userStartAudio();
